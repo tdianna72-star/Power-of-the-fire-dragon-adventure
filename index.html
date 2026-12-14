@@ -147,7 +147,18 @@ summary{cursor:pointer;color:#f2ce91}
 @keyframes portalSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#storyMoment *,#castStrip *, .story-location *, .scene.story-transition{animation:none!important}}
 @media print{#storyMoment,#castStrip{display:none!important}}
-</style></head><body><main><header><small>DRAGON MASTERS • CLASS III</small><h1>The Ember Quest</h1><div>Power of the Fire Dragon</div></header><section id="questAudio" aria-label="Game audio"><button type="button" id="musicToggle" aria-pressed="false">♫ Enable music</button><button type="button" id="fxToggle" aria-pressed="true">Effects: on</button><label for="questVolume">Volume <input id="questVolume" type="range" min="0" max="100" value="25"></label><small id="audioMood" role="status">Sound starts when you begin.</small></section><div class="stats" id="stats"></div><div class="inventory" id="inventory"></div><div class="progress" id="progress"></div><section class="panel" id="panel"><div class="scene" id="art" aria-hidden="true">🏰</div><div class="tag" id="tag">Your adventure begins</div><h2 id="title" tabindex="-1">Become a Dragon Master</h2><div id="story"><p>A dark shadow has fallen over the castle. Drake, Rori and their dragons need your help. Every choice matters! Shadow magic restores energy, but its price may change your ending. Discuss each choice with your partner.</p><label for="name">Your Dragon Master name or team name</label><input id="name" maxlength="40" placeholder="Team Firewing"></div><div id="castStrip" aria-label="Characters in this scene"></div><div id="feedback" role="status"></div><div id="choices"><button onclick="start()">Begin the quest ⚔</button></div></section><footer>Original classroom adventure inspired by Dragon Masters • No account needed</footer></main><div id="storyMoment" hidden role="dialog" aria-modal="true" aria-labelledby="momentTitle"><div class="moment-card" id="momentCard"><div class="moment-art" id="momentArt" aria-hidden="true"></div><div class="moment-content"><div class="moment-kicker" id="momentKicker"></div><h2 id="momentTitle"></h2><p id="momentResult"></p><div class="moment-stats" id="momentStats"></div><button id="momentContinue" type="button">Continue the story →</button></div></div></div><script>
+
+#filmPlayer{position:relative;background:#10111b;border-bottom:1px solid #ae8557;aspect-ratio:16/9;overflow:hidden}
+#filmPlayer canvas{width:100%;height:100%;display:block}
+#filmCaption{position:absolute;bottom:7%;left:7%;right:7%;background:#090911c9;color:#fff1d5;text-align:center;padding:9px;border-radius:6px;font-size:clamp(13px,2.6vw,20px);line-height:1.35}
+#filmProgress{position:absolute;bottom:0;left:0;height:3px;background:#d9b46f;width:0}
+#filmTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+#filmTools button{width:auto;min-height:38px;padding:5px 12px;margin:0;font-size:14px}
+#filmTools small{color:#dbc8ae}
+#momentArt.film-active{height:auto;aspect-ratio:16/9}
+#momentArt.film-active #filmPlayer{height:100%;width:100%}
+@media print{#filmTools{display:none}}
+</style></head><body><main><header><small>DRAGON MASTERS • CLASS III</small><h1>The Ember Quest</h1><div>Power of the Fire Dragon</div></header><section id="questAudio" aria-label="Game audio"><button type="button" id="musicToggle" aria-pressed="false">♫ Enable music</button><button type="button" id="fxToggle" aria-pressed="true">Effects: on</button><label for="questVolume">Volume <input id="questVolume" type="range" min="0" max="100" value="25"></label><button type="button" id="narrationToggle" aria-pressed="false">Narration: off</button><small id="audioMood" role="status">Sound starts when you begin.</small></section><div class="stats" id="stats"></div><div class="inventory" id="inventory"></div><div class="progress" id="progress"></div><section class="panel" id="panel"><div class="scene" id="art" aria-hidden="true">🏰</div><div class="tag" id="tag">Your adventure begins</div><h2 id="title" tabindex="-1">Become a Dragon Master</h2><div id="story"><p>A dark shadow has fallen over the castle. Drake, Rori and their dragons need your help. Every choice matters! Shadow magic restores energy, but its price may change your ending. Discuss each choice with your partner.</p><label for="name">Your Dragon Master name or team name</label><input id="name" maxlength="40" placeholder="Team Firewing"></div><div id="filmTools"><button type="button" id="playChapter">▶ Watch chapter</button><small>Animated story • English subtitles</small></div><div id="castStrip" aria-label="Characters in this scene"></div><div id="feedback" role="status"></div><div id="choices"><button onclick="start()">Begin the quest ⚔</button></div></section><footer>Original classroom adventure inspired by Dragon Masters • No account needed</footer></main><div id="storyMoment" hidden role="dialog" aria-modal="true" aria-labelledby="momentTitle"><div class="moment-card" id="momentCard"><div class="moment-art" id="momentArt" aria-hidden="true"></div><div class="moment-content"><div class="moment-kicker" id="momentKicker"></div><h2 id="momentTitle"></h2><p id="momentResult"></p><div class="moment-stats" id="momentStats"></div><button id="momentContinue" type="button">Continue the story →</button></div></div></div><script>
 const scenes={
 alarm:{"title":"The bell of midnight","art":"🔔","text":"The western gate is failing, but a child is missing in the smoke. You cannot reach both before the next bell.","choices":[["Search for the child while Rori warns the guards.","yard",[0,1,-1],"Silver Bell","The child is safe, but the gate is damaged.",null,-1],["Seal the gate and send a guard to search.","yard",[0,0,0],null,"The gate holds. You must trust the guard.",null,0],["Follow a mysterious whisper promising a shortcut.","yard",[0,-1,2],"Shadow Mark","A cold mark appears on your hand.",null,3]]},
 whispers:{"title":"The voice in the ashes","art":"🔥","text":"A voice in Vulcan’s flames offers you great power in exchange for a memory of your friends. Rori cannot hear it.","choices":[["Tell Rori and refuse the offer.","tower",[0,1,-1],"Ember Crystal","The voice fades, but resisting costs energy.",null,-1],["Ask Vulcan to help you understand the voice.","tower",[0,0,0],null,"You discover that the voice is not Vulcan’s.",null,0],["Accept the power to save the castle.","tower",[0,-1,2],"Shadow Mark","The flames obey, but the voice grows stronger.",null,3]]},
@@ -346,4 +357,109 @@ function showStoryMoment(node,c,delta,msg,items){
 }
 function advanceStory(){if(!storyPending)return;const p=storyPending;storyPending=null;$('storyMoment').hidden=true;document.querySelector('main').inert=false;document.body.style.overflow='';render(p.next,p.msg);window.scrollTo({top:0,behavior:'auto'})}
 $('momentContinue').addEventListener('click',advanceStory);$('storyMoment').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();$('momentContinue').focus()}});
+
+(function(){
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let raf=0,filmToken=0,narration=false;
+const speak=t=>{if(narration&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.86;speechSynthesis.speak(u)}};
+$('narrationToggle').onclick=()=>{narration=!narration;$('narrationToggle').textContent='Narration: '+(narration?'on':'off');$('narrationToggle').setAttribute('aria-pressed',String(narration));if(!narration&&'speechSynthesis'in window)speechSynthesis.cancel()};
+if(!('speechSynthesis'in window))$('narrationToggle').disabled=true;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), mix=(a,b,t)=>a+(b-a)*t, smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
+function ellipse(g,x,y,rx,ry,fill){g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fillStyle=fill;g.fill()}
+function poly(g,pts,fill,stroke){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
+function line(g,pts,col,w=3){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.stroke()}
+function glow(g,x,y,r,col){const gr=g.createRadialGradient(x,y,1,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,'transparent');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
+const indoor=['tower','map','tunnel','crypt','library','mirror','chamber','pact','catacomb','spell','watch'];
+function landscape(g,id,t,dark){
+ const sky=g.createLinearGradient(0,0,0,450);sky.addColorStop(0,dark?'#100d24':'#1c2943');sky.addColorStop(.6,dark?'#56324f':'#6d6877');sky.addColorStop(1,dark?'#42232c':'#c29b6a');g.fillStyle=sky;g.fillRect(0,0,800,450);
+ glow(g,640,85,125,dark?'#9d568c66':'#ffe1a088');ellipse(g,640,85,30,30,dark?'#bda0c1':'#f5d59e');
+ for(let j=0;j<3;j++){const pts=[[0,450],[0,260-j*30]];for(let x=0;x<=840;x+=70)pts.push([x,220-j*36+Math.sin(x*.021+j*3)*45+Math.cos(x*.009+j)*20]);pts.push([800,450]);poly(g,pts,['#342d3a','#47404b','#54505e'][j]);}
+ if(indoor.includes(id)){
+ g.fillStyle='#272433';g.fillRect(0,0,800,80);for(let x=0;x<800;x+=105){g.fillStyle='#322c39';g.fillRect(x,0,32,320);g.fillStyle='#181a28';g.fillRect(x+33,80,65,235);g.strokeStyle='#61505a';g.strokeRect(x,0,32,320)}
+ for(let i=0;i<7;i++){g.strokeStyle='#4b414c';g.beginPath();g.ellipse(400,278,90+i*32,235+i*17,0,Math.PI,Math.PI*2);g.stroke()}
+ if(['tunnel','crypt','catacomb'].includes(id)){for(let i=0;i<7;i++){const x=45+i*118;poly(g,[[x,0],[x+45,0],[x+22,95+(i%3)*24]],'#151622')}}
+ if(id==='library'){for(const x of [40,610]){g.fillStyle='#563c35';g.fillRect(x,84,150,230);for(let row=0;row<3;row++){g.fillStyle='#91654b';g.fillRect(x,155+row*65,150,5);for(let k=0;k<8;k++){g.fillStyle=['#964b42','#586a79','#b2935e'][k%3];g.fillRect(x+7+k*17,113+row*65,12,41)}}}}
+ }else{for(const x of [30,660]){g.fillStyle='#262330';g.fillRect(x,135,110,220);for(let k=0;k<4;k++)g.fillRect(x+k*28,112,17,30);for(let y=170;y<300;y+=70){g.fillStyle='#c28c51';g.fillRect(x+45,y,12,24)}}}
+ const floor=g.createLinearGradient(0,305,0,450);floor.addColorStop(0,'#4b3d42');floor.addColorStop(1,'#191923');g.fillStyle=floor;g.fillRect(0,320,800,130);for(let i=0;i<7;i++)line(g,[[0,320+i*i*4],[800,320+i*i*4]],'#85706533',1);
+ for(let i=-4;i<=4;i++)line(g,[[400,320],[400+i*170,450]],'#85706533',1);
+ if(id==='bridge'||id==='tunnel'){poly(g,[[325,320],[458,320],[505,450],[280,450]],'#080b15');line(g,[[20,335],[322,335]],'#b28a60',14);line(g,[[460,335],[780,335]],'#b28a60',14)}
+ for(let i=0;i<28;i++){const x=(i*97+t*8)%860-30,y=70+(i*43)%250;ellipse(g,x,y,1.3,1.3,dark?'#b58acb88':'#f8d4a577')}
+}
+const people={Drake:['#b5835e','#593a2b','#527c50'],Rori:['#e6ae88','#a34e30','#a44436'],Griffith:['#dab89c','#c6c5b7','#405d79'],Maldred:['#bba0a7','#242033','#56365f'],Villager:['#d5a77b','#5e4838','#8b7456'],Guard:['#bda18c','#443b35','#637282']};
+function person(g,name,x,y,scale,t,walk,gesture){
+ const [skin,hair,robe]=people[name]||people.Drake;g.save();g.translate(x,y);g.scale(scale,scale);
+ ellipse(g,0,3,33,8,'#08091488');const swing=Math.sin(t*10)*walk*10;
+ line(g,[[-12,-32],[-14+swing,-7],[-19+swing,0]],'#403044',10);line(g,[[12,-32],[14-swing,-7],[19-swing,0]],'#403044',10);
+ poly(g,[[-19,-85],[19,-85],[32,-30],[-32,-30]],robe,'#221b2a');line(g,[[-24,-48],[24,-48]],'#b99762',4);
+ line(g,[[-18,-78],[-31,-55+gesture*15],[-40,-48-gesture*22]],robe,12);line(g,[[18,-78],[30,-57-gesture*18],[41,-48-gesture*28]],robe,12);
+ ellipse(g,-40,-48-gesture*22,6,7,skin);ellipse(g,41,-48-gesture*28,6,7,skin);
+ ellipse(g,0,-111,23,28,hair);ellipse(g,0,-108,18,23,skin);poly(g,[[-21,-118],[-11,-135],[11,-135],[23,-117],[8,-121],[-2,-114],[-11,-124]],hair);
+ if(name==='Maldred')poly(g,[[-26,-100],[-31,-128],[0,-148],[31,-128],[26,-100],[18,-126],[0,-137],[-18,-126]],robe);
+ if(name==='Griffith')poly(g,[[-15,-100],[0,-76],[15,-100],[0,-96]],hair);
+ ellipse(g,-7,-110,2,2,'#231d29');ellipse(g,7,-110,2,2,'#231d29');line(g,[[-5,-98],[0,-96+Math.sin(t*8)*gesture*2],[5,-98]],'#704b43',1.4);
+ g.restore();
+}
+function dragon(g,name,x,y,scale,t,flight,breath,dark,calm){
+ g.save();g.translate(x,y+Math.sin(t*3)*flight*12);g.scale(scale,scale);
+ const col=name==='Worm'?'#8b7555':name==='Young dragon'?'#71917a':name==='Four-headed dragon'?'#77608e':'#b95438', light=dark?'#c9a0ff':'#ffe3a0';
+ ellipse(g,0,8,67,10,'#08091488');g.lineCap='round';
+ g.beginPath();g.moveTo(-33,-29);g.quadraticCurveTo(-80,-20+Math.sin(t*3)*15,-106,-48);g.strokeStyle=col;g.lineWidth=14;g.stroke();
+ const flap=Math.sin(t*(flight?8:3))* (flight?36:9),w=name==='Worm'?28:91;
+ poly(g,[[-13,-55],[-w,-110-flap],[-w*.86,-43],[-w*.4,-60],[-9,-26]],col,'#412a35');poly(g,[[7,-54],[w,-100-flap],[w*.9,-40],[w*.4,-59],[13,-27]],col,'#412a35');
+ ellipse(g,0,-34,49,31,col);ellipse(g,15,-28,28,21,'#c4946b');
+ for(let i=0;i<4;i++){const lx=-34+i*22;line(g,[[lx,-25],[lx+Math.sin(t*8+i)*flight*8,-4],[lx+8,0]],col,12)}
+ const heads=name==='Four-headed dragon'?[-42,-12,18,48]:[33];
+ heads.forEach((hx,i)=>{const hy=-84+(name==='Four-headed dragon'?Math.abs(i-1.5)*10:0)+Math.sin(t*3+i)*4+(calm?9:0);line(g,[[hx*.5,-42],[hx,hy+10]],col,19);ellipse(g,hx+9,hy,21,14,col);poly(g,[[hx-8,hy-9],[hx-11,hy-25],[hx+1,hy-13],[hx+14,hy-11],[hx+23,hy-20],[hx+21,hy-4]],'#e0bc83');ellipse(g,hx+15,hy-3,3.2,3.2,light);line(g,[[hx+13,hy+6],[hx+27,hy+5+(breath?5:0)]],'#442837',2);
+ if(breath){for(let k=0;k<16;k++){const p=(k/16+t*.85)%1;const bx=hx+26+p*135,by=hy+4+Math.sin(k*3+t*6)*p*24;glow(g,bx,by,12+p*15,dark?'#b577fbaa':'#ffa344aa');ellipse(g,bx,by,5+p*7,3+p*4,dark?'#cc9aff':'#ffc269')}}});
+ g.restore();
+}
+function prop(g,id,t,p,dark,action){
+ const color=dark?'#c69bff':'#f8d38b';const x=400,y=245;
+ if(['mirror','pact','catacomb','chamber','spell','crypt','library','tower','map','watch'].includes(id)){
+ glow(g,x,y,125,dark?'#af69e966':'#f4c57e55');
+ if(id==='mirror'){ellipse(g,x,y-45,65,95,'#b18a57');ellipse(g,x,y-45,56,85,'#746187');if(action==='break'&&p>.45){const d=40*smooth((p-.45)*3);line(g,[[x,y-120],[x-12,y-50],[x+7,y-25],[x-20-d,y+30]],'#ffe5c5',4);line(g,[[x-12,y-50],[x-50-d,y-70]],'#ffe5c5',3)}}
+ else if(id==='catacomb'||id==='chamber'){poly(g,[[x,y-125],[x+50,y-65],[x+35,y+25],[x,y+55],[x-35,y+25],[x-50,y-65]],dark?'#72449a':'#a58abd',color);line(g,[[x,y-125],[x,y+55]],color,2);for(let i=0;i<7;i++){const dx=(i-3)*28+(action==='break'?smooth((p-.4)*2)*(i-3)*16:0);ellipse(g,x+dx,y+40,16,8,'#91838a')}}
+ else if(id==='tower'||id==='watch'){g.fillStyle='#493834';g.fillRect(x-55,y-110,110,170);g.strokeStyle='#b08a5a';g.strokeRect(x-55,y-110,110,170);if(action==='open'){g.fillStyle='#eed08d';g.fillRect(x-45,y-100,90*smooth(p),155)}else for(let i=-2;i<=2;i++)line(g,[[x+i*20,y-110],[x+i*20,y+55]],'#211c28',5)}
+ else if(id==='library'||id==='map'){poly(g,[[x-90,y-65],[x+85,y-75],[x+90,y+30],[x-85,y+40]],'#ccb17c','#80603e');for(let i=0;i<5;i++)line(g,[[x-70,y-45+i*15],[x+60,y-48+i*15]],'#694f44',2)}
+ else{g.strokeStyle=color;g.lineWidth=3;g.beginPath();g.arc(x,y-35,60+Math.sin(t*2)*5,0,7);g.stroke();poly(g,[[x,y-90],[x+45,y],[x-45,y]],'#70537655',color)}
+ }
+}
+function actionFor(id,c,tone){
+ const a=(c?.[0]||'').toLowerCase();
+ if(/teleport/.test(a))return 'portal';
+ if(/fly everyone/.test(a))return 'failed';
+ if(tone==='shadow')return 'shadow';
+ if(/free|break|refuse|trust|illusion/.test(a)&&['mirror','catacomb','pact','aftermath','crypt'].includes(id))return 'break';
+ if(['tower','watch'].includes(id))return 'open';
+ if(/help|protect|safe|calm|space|together|friend/.test(a))return 'help';
+ if(tone==='danger')return 'failed';
+ if(/fire|spell|magic|crystal/.test(a))return 'magic';
+ return 'walk';
+}
+function playFilm(host,id,choice,caption,tone,ending=false){
+ cancelAnimationFrame(raf);const token=++filmToken;host.replaceChildren();host.classList.add('film-active');
+ const wrap=document.createElement('div');wrap.id='filmPlayer';const canvas=document.createElement('canvas');canvas.width=800;canvas.height=450;canvas.setAttribute('aria-hidden','true');const cap=document.createElement('div');cap.id='filmCaption';cap.textContent=caption;const bar=document.createElement('div');bar.id='filmProgress';wrap.append(canvas,cap,bar);host.append(wrap);
+ const g=canvas.getContext('2d');if(!g)return;const start=performance.now(),duration=choice?7200:8000;const action=actionFor(id,choice,tone),dark=tone==='shadow'||(s.shadow>=5&&tone!=='hero'),names=castNames[id]||['Drake','Rori','Vulcan'];
+ speak(caption);
+ function frame(now){if(token!==filmToken||!host.isConnected||!wrap.isConnected)return;const t=reduce?3:(now-start)/1000,p=reduce?1:clamp((now-start)/duration),move=smooth(p*1.6),impact=smooth((p-.32)*2.3);
+ g.clearRect(0,0,800,450);g.save();
+ const zoom=1+move*.08;g.translate(400,225);g.scale(zoom,zoom);g.translate(-400,-225);
+ landscape(g,id,t,dark);prop(g,id,t,p,dark,action);
+ const humans=names.filter(n=>people[n]),dragons=names.filter(n=>!people[n]);
+ (humans.length?humans:['Drake']).slice(0,3).forEach((n,i)=>person(g,n,mix(95+i*75,205+i*45,move),365,.93,t,choice&&p<.65?1:0,impact));
+ const dnames=dragons.length?dragons:(['gate','storm','battle','aftermath','yard','whispers','court'].includes(id)?['Vulcan']:[]);
+ dnames.slice(0,2).forEach((n,i)=>{let x=565+i*95,y=350-i*17,flight=n!=='Worm'&&(['storm','battle','gate'].includes(id)||ending)?1:0;if(action==='portal'){x=mix(555,440,impact);flight=0}if(action==='help')x=mix(565,505,impact);if(ending&&tone==='hero'){x=mix(530,700,impact);y=mix(330,175,impact);flight=1}dragon(g,n,x,y,1.12,t,flight,choice&&impact>.3&&(action==='shadow'||action==='magic'||(action==='failed'&&id==='yard')),dark,action==='help'||action==='break')});
+ if(action==='portal'){const xx=mix(350,510,impact);glow(g,xx,245,125,'#70d4e999');g.save();g.translate(xx,245);g.rotate(t*.7);g.strokeStyle='#b0f3ed';g.lineWidth=5;g.beginPath();g.ellipse(0,0,48+impact*20,90,0,0,7);g.stroke();g.restore()}
+ if(choice&&['shadow','magic','help','break'].includes(action)){const col=dark?'#c17bf5':'#ffd68e';for(let i=0;i<34;i++){const q=(i/34+t*.4)%1,theta=i*2.4+t,rad=impact*(20+q*100);const xx=400+Math.cos(theta)*rad,yy=245+Math.sin(theta)*rad*.7;glow(g,xx,yy,7,col+'77');ellipse(g,xx,yy,2.4,2.4,col)}}
+ if(action==='failed'&&choice){for(let i=0;i<10;i++){const q=(t*.6+i*.13)%1;ellipse(g,320+i*15,300+q*60,3,3,'#bd957b')}}
+ g.restore();bar.style.width=(p*100)+'%';if(p<1&&!reduce)raf=requestAnimationFrame(frame);
+ }frame(start);
+}
+const oldShow=showStoryMoment;
+showStoryMoment=function(node,c,delta,msg,items){oldShow(node,c,delta,msg,items);const tone=$('momentCard').dataset.tone;playFilm($('momentArt'),node,c,msg,tone)};
+$('momentContinue').addEventListener('click',()=>{cancelAnimationFrame(raf);filmToken++;if('speechSynthesis'in window)speechSynthesis.cancel()},true);
+$('playChapter').onclick=()=>{if(!s.node||s.node==='end')return;const a=scenes[s.node];if(!a)return;const art=$('art');const old=art.querySelector('.chapter-film');if(old){old.remove();cancelAnimationFrame(raf);filmToken++;return}const h=document.createElement('div');h.className='chapter-film';h.style.cssText='position:absolute;inset:0;z-index:9';art.append(h);playFilm(h,s.node,null,a.text,s.shadow>=5?'shadow':'neutral')};
+new MutationObserver(()=>{$('playChapter').disabled=!s.node||s.node==='end';if(s.node==='end'){const art=$('art');if(art.querySelector('.final-film'))return;const h=document.createElement('div');h.className='final-film';h.style.cssText='position:absolute;inset:0;z-index:9';art.append(h);const kind=art.dataset.ending;playFilm(h,'aftermath',{0:'Final outcome'},$('title').textContent,kind==='crown'||kind==='cost'?'shadow':kind==='legend'?'hero':'neutral',true)}}).observe($('title'),{childList:true});
+$('playChapter').disabled=!s.node;
+})();
 </script></body></html>
