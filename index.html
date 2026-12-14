@@ -37,6 +37,47 @@ button:not(:disabled):focus-visible{outline:3px solid #a85326;outline-offset:2px
 @media(max-width:480px){main{padding:12px}.panel{padding:16px}.stat{font-size:12px}.stats{gap:5px}body{font-size:17px}header{letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ember-field{display:none}}
 @media print{.ember-field{display:none}.panel{background:white;color:black;box-shadow:none;border:1px solid black}.panel:before,.panel:after{display:none}main{padding:0}h2{color:black}}
+
+/* Shadowfall visual edition */
+body{background:radial-gradient(ellipse at 80% 0,#441b26 0,transparent 45%),radial-gradient(ellipse at 12% 45%,#22283c,transparent 55%),#090b13;color:#eee0cc}
+header{position:relative;padding:23px 8px 17px}
+header h1{color:#f8dca0;font-size:clamp(38px,7vw,66px);letter-spacing:2px;text-shadow:0 3px 0 #552824,0 0 30px #f7773855}
+header small{color:#d5a76a;letter-spacing:4px}
+header:before,header:after{content:"◇ ━━━━━━━ ✦ ━━━━━━━ ◇";color:#9e774a}
+.panel{color-scheme:dark;color:#f5ead9;background:radial-gradient(ellipse at top,#322831,#191b25 75%);border:7px double #987044;box-shadow:0 0 0 2px #08090f,0 0 0 4px #473331,0 18px 70px #000d,inset 0 0 40px #09091066}
+.panel:before,.panel:after{color:#c59a60}
+h2{color:#ffe2a6;text-shadow:0 2px 6px #000;font-size:clamp(27px,5vw,40px)}
+.tag{color:#e2ad70;letter-spacing:3px}
+#story{line-height:1.7}
+#story p{margin:12px 0}
+.scene{height:clamp(185px,32vw,285px);background:#141423;border:4px double #aa7945;box-shadow:0 0 20px #0009,inset 0 0 35px #000}
+.scene:before,.scene:after{display:none}
+.dark-landscape{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.scene-symbol{position:relative;z-index:3;font-size:clamp(48px,9vw,78px);filter:drop-shadow(0 6px 6px #000) drop-shadow(0 0 20px #ea804b88)}
+.scene .mist{position:absolute;z-index:2;inset:auto -40% 0;width:180%;height:45%;background:radial-gradient(ellipse,#b5aec328,transparent 65%);animation:mistDrift 16s ease-in-out infinite alternate;pointer-events:none}
+.scene .scene-caption{position:absolute;z-index:4;bottom:8px;left:10px;right:10px;text-align:center;color:#f6d2a0;font:bold 11px Georgia,serif;letter-spacing:3px;text-shadow:0 2px 5px #000}
+.scene[data-realm="battle"]{border-color:#d28c52;box-shadow:0 0 22px #a934354d}
+.scene[data-realm="battle"] .scene-symbol{animation:floatRune 2.5s ease-in-out infinite}
+.stat{background:linear-gradient(145deg,#29212d,#11151e);border-color:#8d6c46}
+.inventory{background:#10131dbb;border-color:#685439;color:#dfc29a}
+button{color:#fff2dc;background:linear-gradient(120deg,#2c2533,#40242c 70%,#673a2b);border-color:#b08755;box-shadow:0 5px 12px #0006}
+button:not(:disabled):hover{background:linear-gradient(120deg,#453145,#723731);box-shadow:0 0 18px #c6773e55}
+button:disabled{color:#b8a89e;background:#25242b}
+.feedback{background:#29232d;color:#f2d6a8;border-color:#9a6b43}
+input,textarea{color:#fff0d9;background:#10131e;border-color:#9b774f}
+input::placeholder,textarea::placeholder{color:#aaa0a0}
+details{border:1px solid #816346;border-radius:8px;padding:10px 14px}
+summary{cursor:pointer;color:#f2ce91}
+.ember-field i{background:#ffb976;box-shadow:0 0 10px 2px #ef613c;opacity:.6}
+.wing-shadow{transform-origin:50% 50%;animation:wingGlide 9s ease-in-out infinite alternate}
+.cloud-bank{animation:cloudDrift 18s ease-in-out infinite alternate}
+.rune-ring{transform-origin:400px 125px;animation:rotateRune 36s linear infinite}
+@keyframes wingGlide{from{transform:translate(-40px,5px)}to{transform:translate(55px,-12px)}}
+@keyframes cloudDrift{from{transform:translateX(-35px)}to{transform:translateX(35px)}}
+@keyframes mistDrift{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+@keyframes rotateRune{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.wing-shadow,.cloud-bank,.mist,.rune-ring{animation:none!important}}
+@media print{body,.panel{background:white!important;color:black!important}h2,.tag{color:black!important;text-shadow:none}details{color:black}}
 </style></head><body><main><header><small>DRAGON MASTERS • CLASS III</small><h1>The Ember Quest</h1><div>Power of the Fire Dragon</div></header><div class="stats" id="stats"></div><div class="inventory" id="inventory"></div><div class="progress" id="progress"></div><section class="panel" id="panel"><div class="scene" id="art" aria-hidden="true">🏰</div><div class="tag" id="tag">Your adventure begins</div><h2 id="title" tabindex="-1">Become a Dragon Master</h2><div id="story"><p>A dark shadow has fallen over the castle. Drake, Rori and their dragons need your help. Every choice matters!</p><label for="name">Your Dragon Master name or team name</label><input id="name" maxlength="40" placeholder="Team Firewing"></div><div id="feedback" role="status"></div><div id="choices"><button onclick="start()">Begin the quest ⚔</button></div></section><footer>Original classroom adventure inspired by Dragon Masters • No account needed</footer></main><script>
 const scenes={
  gate:{title:'The castle alarm',art:'🏰 🔥',text:'A bell rings. A dark dragon circles the castle! Rori calls to you. The villagers are frightened. What will you do first?',choices:[['Help the villagers reach safety.','yard', [0,2,0],'Shield of Courage','The villagers thank you and give you a shield.'],['Run to find Vulcan.','yard',[0,0,1],null,'You reach the training yard quickly.'],['Run outside alone.','yard',[-2,0,0],null,'Falling stones hurt you. Rori pulls you to safety.']]},
@@ -57,8 +98,31 @@ const scenes={
  for(let i=0;i<25;i++){const p=document.createElement('i');p.style.cssText='--x:'+((i*37+11)%100)+'%;--size:'+(2+i%4)+'px;--duration:'+(8+i%7)+'s;--delay:-'+(i*.61)+'s;--drift:'+((i%2?1:-1)*(20+i%5*12))+'px';field.append(p)}
  document.body.prepend(field);
  const art=document.getElementById('art');
- function decorate(){if(art.firstElementChild?.classList.contains('scene-symbol'))return;const span=document.createElement('span');span.className='scene-symbol';span.textContent=art.textContent;art.replaceChildren(span)}
+ function decorate(){if(art.querySelector('.scene-symbol'))return;const span=document.createElement('span');span.className='scene-symbol';span.textContent=art.textContent;art.replaceChildren(span)}
  new MutationObserver(decorate).observe(art,{childList:true});decorate();
  const title=document.getElementById('title');new MutationObserver(()=>{for(const el of [title,document.getElementById('story')]){el.style.animation='none';void el.offsetWidth;el.style.animation=''}}).observe(title,{childList:true});
+})();
+
+(function(){
+ const art=document.getElementById('art'), title=document.getElementById('title');
+ const realms={gate:['siege','THE CASTLE UNDER SIEGE'],yard:['fire','VULCAN’S FIRE'],tower:['tower','THE SEALED TOWER'],map:['tower','THE HIDDEN PATHS'],tunnel:['cave','BENEATH THE CASTLE'],bridge:['bridge','THE SHATTERED CROSSING'],library:['magic','THE FORBIDDEN SCROLL'],court:['siege','THE SILENT COURTYARD'],chamber:['magic','THE CRYSTAL CHAMBER'],battle:['battle','MALDRED’S SHADOW'],spell:['magic','THE FINAL INCANTATION'],end:['dawn','THE FATE OF THE CASTLE']};
+ function scenery(){
+  if(art.querySelector('.dark-landscape'))return;
+  const symbol=art.querySelector('.scene-symbol');if(!symbol)return;
+  const [realm,caption]=realms[s.node]||['siege','THE SHADOW DESCENDS'];
+  art.dataset.realm=realm;
+  const palettes={siege:['#17192e','#793b3d','#e4a375'],fire:['#24162a','#9b422c','#ffc174'],tower:['#131a30','#4a415b','#c2b2c8'],cave:['#0b111c','#183b42','#75c3c2'],bridge:['#101628','#4b425b','#c6b8d7'],magic:['#181329','#533451','#d7a2e8'],battle:['#170e20','#902d3d','#f89b67'],dawn:['#2a2543','#94604c','#ffe0a6']};
+  const [top,bottom,moon]=palettes[realm];
+  const dragon='<path d="M390 105 Q365 81 337 86 L299 65 309 91 269 105 321 108 344 128 371 121 394 137 420 120 445 125 466 103 510 98 484 81 490 60 452 86 426 91 413 77 410 92 401 79Z" fill="#100e1a" stroke="#211525" stroke-width="2"/><path d="M395 127 Q376 146 348 143 Q378 158 405 136" fill="#100e1a"/>';
+  const castle='<path d="M28 245V149H39V134H51V149H64V134H76V149H88V245 M88 245V183H118V124H129V109H142V124H155V109H168V124H181V245 M181 245V190H209V245 M580 245V177H610V113H621V99H633V113H646V99H658V113H669V245 M669 245V193H697V148H710V133H724V148H737V133H750V148H763V245" fill="#0c0e19" stroke="#29202d" stroke-width="2"/><g fill="'+moon+'" opacity=".65"><path d="M49 164h7v19h-7zM140 139h8v20h-8zM632 129h8v20h-8zM724 163h7v19h-7z"/></g>';
+  const cave='<path d="M0 0H800V65L735 49 680 120 621 37 542 82 471 18 391 67 312 22 236 95 164 38 100 112 49 46 0 85Z M0 250V102L80 190 142 151 190 250ZM800 250V90L720 176 667 145 601 250Z" fill="#0b101b"/><g fill="'+moon+'" opacity=".5"><path d="M100 235l21-55 19 55zM674 230l17-60 24 60zM630 240l13-34 15 34z"/></g>';
+  const bridge='<path d="M0 195H245L355 216 440 198 800 195V209L440 212 355 230 245 209H0Z" fill="#1c1724"/><path d="M0 196Q200 116 355 218M440 199Q600 132 800 196" stroke="#a17a64" stroke-width="2" fill="none"/>';
+  const runes='<g class="rune-ring" fill="none" stroke="'+moon+'" opacity=".35"><circle cx="400" cy="125" r="93" stroke-dasharray="4 8"/><circle cx="400" cy="125" r="79"/><path d="M400 35L478 170H322Z M400 215L322 80H478Z"/></g>';
+  const landscape='<svg class="dark-landscape" viewBox="0 0 800 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ds" x2="0" y2="1"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+bottom+'"/></linearGradient><radialGradient id="dg"><stop stop-color="'+moon+'" stop-opacity=".6"/><stop offset="1" stop-color="'+moon+'" stop-opacity="0"/></radialGradient></defs><rect width="800" height="250" fill="url(#ds)"/><circle cx="620" cy="62" r="98" fill="url(#dg)"/><circle cx="620" cy="62" r="33" fill="'+moon+'" opacity=".75"/><g class="cloud-bank" fill="#0e1121" opacity=".55"><path d="M-80 42Q40 12 120 37T350 32T580 45T880 24V51Q680 75 500 52T200 68T-80 60Z"/><path d="M-80 82Q50 57 150 81T360 72T580 87T880 64V93Q680 110 500 97T200 108T-80 100Z"/></g><path d="M0 180L102 85 175 158 285 74 365 159 480 91 550 161 685 74 800 160V250H0Z" fill="#222032"/><path d="M0 210L95 153 190 205 310 148 430 206 540 160 690 207 800 152V250H0Z" fill="#151723"/>'+(['cave','magic'].includes(realm)?cave:realm==='bridge'?bridge:castle)+(['siege','fire','battle'].includes(realm)?'<g class="wing-shadow">'+dragon+(realm==='battle'?'<g transform="translate(90,-13) scale(.64)">'+dragon+'</g>':'')+'</g>':'')+(realm==='magic'?runes:'')+(realm==='battle'?'<path d="M713 5L675 50 699 52 656 104 668 63 645 59Z" fill="#e9c3b0" opacity=".6"/>':'')+'<path d="M0 235Q200 211 400 237T800 231V250H0Z" fill="#090b13"/></svg>';
+  art.insertAdjacentHTML('afterbegin',landscape);
+  const mist=document.createElement('div');mist.className='mist';art.append(mist);
+  const cap=document.createElement('span');cap.className='scene-caption';cap.textContent=caption;art.append(cap);
+ }
+ new MutationObserver(scenery).observe(art,{childList:true});scenery();
 })();
 </script></body></html>
